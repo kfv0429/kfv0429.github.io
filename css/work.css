@@ -30,7 +30,9 @@ html { scroll-behavior: smooth; }
 .work-intro {
   margin-top: 3.5rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;   /* text | photo width */
+  /* text | photo width. Same size as the About page photos: 280–440px
+     depending on the window. */
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 33vw, 440px);
   gap: 3.5rem;
   align-items: center;
 }
@@ -39,13 +41,13 @@ html { scroll-behavior: smooth; }
 /* The photo to the right of the quote. */
 .intro-photo img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;        /* square, same as the About page photos */
   object-fit: cover;
   border-radius: var(--radius);
   display: block;
 }
 
-/* Narrower windows: photo goes under the text. */
+/* Narrower windows: photo and text stack (photo on top, see section 8). */
 @media (max-width: 899px) {
   .work-intro { grid-template-columns: 1fr; gap: 2rem; }
   .intro-photo { max-width: 320px; }
@@ -75,11 +77,10 @@ html { scroll-behavior: smooth; }
 }
 .work-lede a { color: var(--ink); text-decoration: none; }
 
-/* Highlighter band (same look as the homepage) on the quote's last line,
-   the three links and the section titles. */
+/* Highlighter band (same look as the homepage) on the quote's last line
+   and the three links. (The section titles have no band.) */
 .quote u,
-.work-lede u,
-.section-title u {
+.work-lede u {
   text-decoration: none;
   background-image: linear-gradient(var(--band), var(--band));
   background-repeat: no-repeat;
@@ -410,6 +411,18 @@ body.pop-open { overflow: hidden; }
   .role-pop .stat-label { font-size: 12px; }
   .stat-num { font-size: 26px; }
   .stat-label { font-size: 12px; }
+}
+
+/* ── 8. Phones and narrow windows: center ──────────────────────
+   Once the photo and quote stack (899px wide or less), put the photo
+   on top and center the quote, the intro line and the photo. The
+   section titles stay left-aligned, like the rows under them. */
+@media (max-width: 899px) {
+  .quote,
+  .quote p,
+  .work-lede { text-align: center; }
+  .intro-photo { margin-inline: auto; width: 100%; }
+  .intro-photo { order: -1; }   /* photo goes ABOVE the quote, like the About page */
 }
 
 @media (prefers-reduced-motion: reduce) {

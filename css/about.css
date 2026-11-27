@@ -174,3 +174,17 @@
   .bits { margin-top: 3.5rem; }
   .bits-title { font-size: 32px; }
 }
+
+
+/* ── 6. Phones and narrow windows: center everything ────────────
+   Once the photos stack (899px wide or less), center the photos,
+   the quote and the section title. The paragraphs stay left-aligned
+   because long centered text is hard to read; to center them too,
+   add  .about-text { text-align: center; }  inside this block. */
+@media (max-width: 899px) {
+  .about-photo,
+  .bit { margin-inline: auto; width: 100%; }
+  .quote,
+  .quote p { text-align: center; }
+  .bits-title { text-align: center; }
+}
