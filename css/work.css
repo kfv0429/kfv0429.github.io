@@ -162,13 +162,13 @@ details.role[open] .role-title { color: var(--accent); }
   color: var(--muted);
 }
 
-/* Logos: every logo is the SAME HEIGHT, so they all look uniform; wide
-   logos are simply wider (up to max-width). To make them all bigger or
-   smaller, change height (and max-width) here. */
+/* Logos: each logo takes up about the SAME AMOUNT OF SPACE, so wide logos
+   (KPMG) don't look bigger than square ones (Badminton Canada).
+   Each <img> in work.html has its own --size (wide logos < 1, square > 1).
+   To make them ALL bigger or smaller, change the 56px here. */
 .role-logo {
-  height: 56px;
+  height: calc(56px * var(--size, 1));
   width: auto;
-  max-width: 150px;
   object-fit: contain;
 }
 
@@ -268,7 +268,7 @@ details.role.is-popped { opacity: 0; }
   color: var(--muted);
 }
 .role-pop-head .role-date { font-size: 14px; margin-top: 10px; }
-.role-pop-head .role-logo { height: 96px; max-width: 240px; }   /* logo size in the pop-out card */
+.role-pop-head .role-logo { height: calc(96px * var(--size, 1)); }   /* logo size in the pop-out card */
 .role-pop .role-body { margin: 0 3.5rem; padding: 2rem 0 3rem; }
 .role-pop .role-points,
 .role-pop .role-note { font-size: 19px; line-height: 1.65; max-width: none; }
@@ -395,14 +395,14 @@ body.pop-open { overflow: hidden; }
   .role-body { margin: 0 1rem; }
   .role-title { font-size: 20px; }
   .role-org { font-size: 14px; }
-  .role-logo { height: 36px; max-width: 84px; }
+  .role-logo { height: calc(36px * var(--size, 1)); }
   .role-pop-card { width: calc(100vw - 24px); min-height: 0; max-height: calc(100vh - 48px); }
   .role-pop-head { padding: 1.5rem 3rem 1rem 1.25rem; gap: 1rem; }
   .role-pop-head .role-title { font-size: 28px; }
   .role-pop-head .role-org { font-size: 16px; }
   .role-pop-head .role-loc { font-size: 14px; }
   .role-pop-head .role-date { font-size: 12px; }
-  .role-pop-head .role-logo { height: 50px; max-width: 110px; }
+  .role-pop-head .role-logo { height: calc(50px * var(--size, 1)); }
   .role-pop .role-body { margin: 0 1.25rem; padding: 1.25rem 0 1.75rem; }
   .role-pop .role-points,
   .role-pop .role-note,
