@@ -1,0 +1,176 @@
+/* ═══════════════════════════════════════════════════════════════
+   about.css — extra styles for about.html
+
+   That page ALSO loads home.css first, so it reuses the homepage's
+   colours, fonts, header, footer and the contact dropdown. This file
+   only adds what's new on the About page:
+
+     1. "About" marked as the current page in the nav
+     2. Photo + quote
+     3. Intro paragraphs + P.S.
+     4. Bits of people, places and things
+     5. Mobile
+   ═══════════════════════════════════════════════════════════════ */
+
+
+/* ── 0. Page width ─────────────────────────────────────────────
+   On wide screens, home.css stops the content at 1280px and leaves
+   empty space on both sides. This page uses half of that empty space
+   (the side gaps are half as wide). Delete this rule to go back to 1280px. */
+.page { max-width: max(1280px, calc(50vw + 640px)); }
+
+
+/* ── 1. Current page in the nav ─────────────────────────────────
+   The nav link with aria-current="page" stays maroon + underlined. */
+.nav a[aria-current="page"] { color: var(--accent); }
+.nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+
+/* ── 2. Photo + quote ───────────────────────────────────────────
+   Photo on the left, quote on the right (on narrow screens the
+   quote moves under the photo, see the end of this section). */
+.about-intro {
+  margin-top: 3.5rem;
+  display: grid;
+  /* photo width | quote. Same size as the photo in section 3: 280–440px
+     depending on the window. A bigger photo leaves less room for the quote. */
+  grid-template-columns: clamp(280px, 33vw, 440px) minmax(0, 1fr);
+  gap: 2.5rem;                /* space between the photo and the quote */
+  align-items: center;
+}
+
+/* The photo: cropped to a square. To show a different part of the
+   photo, change object-position (e.g. "center 30%" moves it up). */
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* The quote: same serif font as the Work page quote. */
+.quote p {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 50px;            /* same as the Work page quote; mobile size is in section 4 */
+  line-height: 1.15;
+  color: var(--ink);
+  text-align: right;          /* flush right: lines end at the right edge, ragged on the left */
+  text-wrap: balance;         /* evens out the line lengths (no lonely last word) */
+}
+.quote { text-align: right; } /* keeps "— Marcus Aurelius" on the right too */
+.quote-by {
+  margin-top: 12px;
+  font-family: "Patrick Hand", cursive;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+/* Highlighter band (same look as the homepage) on words wrapped in <u>
+   in the intro paragraphs. */
+.about-body u {
+  text-decoration: none;
+  background-image: linear-gradient(var(--band), var(--band));
+  background-repeat: no-repeat;
+  background-size: 100% 0.12em;
+  background-position: 0 98%;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* Narrower windows: quote goes under the photo. */
+@media (max-width: 899px) {
+  .about-intro { grid-template-columns: 1fr; gap: 2rem; }
+  .about-photo { max-width: 320px; }
+}
+
+
+/* ── 3. Intro paragraphs + P.S. ───────────────────────────────
+   Text on the left, second (bigger) photo on the right. */
+.about-body {
+  margin-top: 3rem;
+  display: grid;
+  /* text | photo. The photo is 280–440px wide depending on the window;
+     raise the last number for a bigger photo (the text gets narrower). */
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 33vw, 440px);
+  gap: 2.5rem;
+  align-items: start;         /* text starts level with the top of the photo */
+  font-size: 17px;            /* sized so the text ends about level with the photo */
+  line-height: 1.5;           /* space between lines; lower = tighter */
+  color: #444;
+}
+.about-body p + p { margin-top: 1rem; }   /* space between paragraphs */
+
+/* Narrower windows: the photo goes under the text. */
+@media (max-width: 899px) {
+  .about-body { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* The P.S. line: handwritten font, like a note at the end of a letter. */
+.about-ps {
+  font-family: "Patrick Hand", cursive;
+  font-size: 22px;
+  color: var(--muted);
+}
+
+/* Links inside the paragraphs. */
+.about-body a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.about-body a:hover { color: var(--accent); }
+
+
+/* ── 4. Bits of people, places and things ─────────────────────
+   Three photos in a row, lined up top and bottom. */
+.bits { margin-top: 5rem; }
+.bits-title {
+  font-family: "Pangolin", cursive;   /* same font as the Work page section titles */
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.15;
+}
+.bits-row {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;                /* same gap as the rows above */
+  align-items: start;
+}
+.bit img {
+  width: 100%;
+  aspect-ratio: 4 / 3;        /* landscape, so group photos aren't cut off */
+  object-fit: cover;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* Narrower windows: one photo per row. */
+@media (max-width: 899px) {
+  .bits-row { grid-template-columns: 1fr; gap: 1.5rem; }
+  .bit { max-width: 480px; }
+}
+
+
+/* ── 5. Mobile (640px wide or less) ─────────────────────────── */
+@media (max-width: 640px) {
+  /* No big name on this page, so keep the small name and a single row of
+     nav links (same as the Work page). */
+  .top { display: block; }
+  .topbar { display: flex; }
+  .home-link { display: inline; font-size: 17px; }
+  .nav { flex-direction: row; gap: 14px; padding-top: 0; }
+  .nav a, .contact-toggle { font-size: 14px; }
+
+  .about-intro { margin-top: 2.5rem; }
+  .quote p { font-size: 32px; }
+  .quote-by { font-size: 18px; }
+  .about-body { margin-top: 2rem; font-size: 16px; }
+  .about-ps { font-size: 19px; }
+  .bits { margin-top: 3.5rem; }
+  .bits-title { font-size: 32px; }
+}

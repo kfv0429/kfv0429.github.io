@@ -36,20 +36,13 @@ html { scroll-behavior: smooth; }
 }
 .intro-text { max-width: 900px; }
 
-/* The photo to the right of the quote, with its location underneath. */
+/* The photo to the right of the quote. */
 .intro-photo img {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: var(--radius);
   display: block;
-}
-.intro-photo-loc {
-  margin-top: 10px;
-  font-family: "Patrick Hand", cursive;
-  font-size: 17px;
-  color: var(--muted);
-  text-align: center;
 }
 
 /* Narrower windows: photo goes under the text. */
