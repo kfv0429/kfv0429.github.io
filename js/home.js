@@ -79,7 +79,7 @@ const ITEMS = {
     photo: "images/cards/Icecream.jpg",
     place: "Guernsey Farms Dairy",
     location: "Northville, Michigan",
-    desc: "They say the way to a man's heart is through his stomach. I can confirm it works for me too. " +
+    desc: "Smile, theres nothing ice cream can't solve! " +
         "My stories sometimes start with food and always end with a sweet treat."
   },
   badminton: {
