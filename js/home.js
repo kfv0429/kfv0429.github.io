@@ -71,8 +71,8 @@ const ITEMS = {
     // Albums and single songs work too. Leave it "" to show the photo instead.
     spotify: "https://open.spotify.com/playlist/5robZLQnfB5uoWYxhoo7rO?si=b12fae8167ee475a",
 
-    desc: "Piano, jazz, songs with or without lyrics: they all tell a story if you listen closely. " +
-        "At first, music was a way to gather my thoughts. Now, it is a storyteller.",
+    desc: "Not only does music tell a story, it also helps me work, study, wind down and gather my thoughts. " +
+        "Here is a collection of my favourite songs, I hope you enjoy them as much as I do."
   },
   icecream: {
     title: "Foodie",

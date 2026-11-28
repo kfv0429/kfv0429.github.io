@@ -456,21 +456,19 @@ img { display: block; max-width: 100%; }
 /* Hover zoom on collage photos. 1.05 = 5% bigger; set to 1 to turn off. */
 .tile:hover img { transform: scale(1.05); }
 
-/* Detail card: photo on the left, text on the right.
-   2fr 3fr = photo takes 2 parts of the width, text takes 3. */
+/* Detail card: photo on top, text in a box underneath
+   (same layout as the Spotify card). */
 .detail {
   display: grid;
-  grid-template-columns: 2fr 3fr;
+  grid-template-columns: 1fr;
   border: 1.5px solid var(--ink);   /* outline around the card */
   border-radius: var(--radius);
   overflow: hidden;
 }
 
 /* The photo side of the card.
-   The ::before line sets the photo's MINIMUM shape: padding-top 125% =
-   5 tall for every 4 wide (portrait). Use 100% for square, 75% for 4:3.
-   If the text is longer than that, the card grows and the photo
-   stretches to match, so text never gets cut off. */
+   The ::before line sets the photo's shape: padding-top 75% =
+   3 tall for every 4 wide. Use 100% for square, 125% for portrait. */
 .detail-photo {
   position: relative;
   background: #f1f1f1;
@@ -478,7 +476,7 @@ img { display: block; max-width: 100%; }
 .detail-photo::before {
   content: "";
   display: block;
-  padding-top: 125%;
+  padding-top: 75%;
 }
 /* The photo / placeholder / Spotify player fills the whole photo area. */
 .detail-photo > * {
@@ -532,10 +530,10 @@ img { display: block; max-width: 100%; }
   background: repeating-linear-gradient(45deg, #f4f4f4 0 12px, #ebebeb 12px 24px);
 }
 
-/* The text side of the card, with a maroon divider line on its left. */
+/* The text box under the photo, with a maroon divider line on top. */
 .detail-text {
   padding: 1.5rem 1.75rem;              /* inner spacing: top/bottom, left/right */
-  border-left: 1.5px solid var(--accent);
+  border-top: 1.5px solid var(--accent);
   display: flex;
   flex-direction: column;
   gap: 10px;                            /* space between date line, title, description */
@@ -752,16 +750,8 @@ img { display: block; max-width: 100%; }
       "f f c";
   }
 
-  /* Detail card on phones: photo on the left, text on the right, with
-     the text getting most of the width.
-     1fr 2fr = photo takes 1 part of the width, text takes 2.
-       More text room: 1fr 3fr.  Bigger photo: 2fr 3fr. */
-  .detail { grid-template-columns: 1fr 2fr; }
-  /* The card's minimum height, set by the photo's shape:
-     200% = twice as tall as it is wide. Raise it (e.g. 250%) for a longer
-     card, lower it (e.g. 150%) for a shorter one. If the text needs more
-     room than this, the card grows to fit it anyway. */
-  .detail-photo::before { padding-top: 200%; }
+  /* Detail card on phones: photo on top, text box underneath
+     (set up in section 6). */
   .detail-text { padding: 1rem; gap: 6px; }
   .detail-title { font-size: 20px; }
   .detail-desc { font-size: 14px; }
@@ -826,14 +816,14 @@ img { display: block; max-width: 100%; }
   }
 
   /* Detail card: fills the same space as the gallery, so opening a card
-     keeps the page one screen tall. Photo left, text right; the text
-     scrolls by itself if it's longer than the space.
+     keeps the page one screen tall. Photo on top fills whatever space the
+     text box underneath doesn't need; the text scrolls if it's very long.
      The Spotify card is the exception: the player needs 376px, so that
      card keeps its own height (a short scroll on small phones). */
   .home .detail:not(.has-embed) {
     position: absolute;
     inset: 0;
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
   }
   .home .detail:not(.has-embed) .detail-photo::before { padding-top: 0; }
   .home .detail-text { overflow-y: auto; }
