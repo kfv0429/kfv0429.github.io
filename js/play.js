@@ -35,6 +35,14 @@ const PLACES = [
     desc: "My last domestic competition.\n\nTo 雨苗姐，\nThank you for being a friend, training partner and someone I could ALWAYS rely on. " + "Through our talks, I not only grew as an athlete, but also matured as a person. I will forever cherish the rants, late night talks, net games and our 3 year long bet :). The only thing I won't miss is the controlling IYKYK.",
   },
   {
+    photo: "images/play/arches.jpg",
+    date: "",
+    place: "Virani Hall, Rice University",
+    location: "Houston, Texas",
+    title: "Virani Hall",
+    desc: ""
+  },
+  {
     photo: "images/play/peru-sunset.jpg",
     place: "Larcomar",
     location: "Lima, Peru",
@@ -44,12 +52,12 @@ const PLACES = [
         "I hope to return one day to visit old friends and Machu Picchu.",
   },
   {
-    photo: "images/play/arches.jpg",
+    photo: "images/play/red-sand-beach.jpg",
     date: "",
-    place: "Virani Hall, Rice University",
-    location: "Houston, Texas",
-    title: "Virani Hall",
-    desc: ""
+    place: "Kinlock Beach",
+    location: "Stratford, Canada",
+    title: "Red sand beach",
+    desc: "A short description of this place goes here.",
   },
   {
     photo: "images/play/badminton-celebration.jpg",
@@ -58,14 +66,6 @@ const PLACES = [
     location: "Lima, Peru",
     title: "Badminton",
     desc: "A short description of this moment goes here.",
-  },
-  {
-    photo: "images/play/red-sand-beach.jpg",
-    date: "",
-    place: "Kinlock Beach",
-    location: "Stratford, Canada",
-    title: "Red sand beach",
-    desc: "A short description of this place goes here.",
   },
   {
     photo: "images/play/michigan-law-library.jpg",
@@ -84,19 +84,19 @@ const PLACES = [
     desc: "A short description of this place goes here.",
   },
   {
+    photo: "images/play/northwestern-law.jpg",
+    date: "",
+    place: "Pritzker School of Law, Northwestern University",
+    location: "Chicago, Illinois",
+    title: "Northwestern Law",
+    desc: "",
+  },
+  {
     photo: "images/play/aurora-campus.jpg",
     date: "",
     place: "Walter Library, University of Minnesota",
     location: "Minneapolis, Minnesota",
     title: "Northern lights",
-    desc: "A short description of this place goes here.",
-  },
-  {
-    photo: "images/play/passeig-de-gracia.jpg",
-    date: "",
-    place: "Casa Batlló",
-    location: "Barcelona, Spain",
-    title: "Passeig de Gràcia",
     desc: "A short description of this place goes here.",
   },
   {
@@ -108,15 +108,8 @@ const PLACES = [
     desc: "A short description of this place goes here.",
   },
   {
-    photo: "images/play/beinecke-library.jpg",
-    date: "",
-    place: "Beinecke Library, Yale University",
-    location: "New Haven, Connecticut",
-    title: "Beinecke Library",
-    desc: "A short description of this place goes here.",
-  },
-  {
-    photo: "images/play/barcelona-avinguda-gaudi.jpg",
+    photo: "images/play/barcelona-avinguda-gaudi.jpg?v=2",
+    focus: "50% center",   // keeps the Sagrada Família in the middle
     date: "",
     place: "Sagrada Família",
     location: "Barcelona, Spain",
@@ -138,6 +131,14 @@ const PLACES = [
     location: "Santa Monica, California",
     title: "Santa Monica Beach",
     desc: "A short description of this place goes here.",
+  },
+  {
+    photo: "images/play/night-blossoms.jpg",
+    date: "",
+    place: "Smith Hall, University of Minnesota",          // TODO: where this was taken
+    location: "Minneapolis, Minnesota",       // TODO: the city
+    title: "Blossoms at night",
+    desc: "",
   },
   {
     photo: "images/play/fuzhou-lanes.jpg",
@@ -170,6 +171,14 @@ const PLACES = [
     location: "Hanover, New Hampshire",       // TODO: the city
     title: "Library reading room",
     desc: "",
+  },
+  {
+    photo: "images/play/beinecke-library.jpg",
+    date: "",
+    place: "Beinecke Library, Yale University",
+    location: "New Haven, Connecticut",
+    title: "Beinecke Library",
+    desc: "A short description of this place goes here.",
   },
 ];
 
