@@ -63,7 +63,7 @@ const PLACES = [
     photo: "images/play/red-sand-beach.jpg",
     date: "",
     place: "Kinlock Beach",
-    location: "PEI, Canada",
+    location: "Stratford, Canada",
     title: "Red sand beach",
     desc: "A short description of this place goes here.",
   },

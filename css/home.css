@@ -958,39 +958,40 @@ img { display: block; max-width: 100%; }
 /* ── 11. Clickable intro words ─────────────────────────────────
    "problem solver", "listener" and "storyteller" are buttons that work
    like the five icons: clicking one shows its card in place of the
-   collage (see home.js). They look like normal text; on hover the band
-   grows up behind the whole word, like a highlighter being dragged up,
-   and it stays that way while that word's card is open. */
+   collage (see home.js). They look like normal underlined text and don't
+   highlight on hover or click; the pointer cursor shows they're clickable. */
 .trait-word {
   all: unset;              /* strips the button look so it reads as part of the sentence */
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;   /* no grey flash when tapped on phones */
+  -webkit-user-select: none;                  /* no text selection on double-click / long-press */
+  user-select: none;
 }
 .trait-word u {
   transition: background-size 0.25s ease;   /* speed of the grow effect */
 }
-/* How tall the band gets on hover / when selected: 0.9em ≈ almost the
-   full letter height. Lower it (e.g. 0.5em) for a subtler effect. */
-.trait-word:hover u,
-.trait-word:focus-visible u,
-.trait-word[aria-pressed="true"] u {
-  background-size: 100% 0.9em;
-}
+/* The highlighter effect is OFF: the words never highlight, not on hover
+   and not on click. To turn it back on for mouse hover, paste this in:
+     @media (hover: hover) {
+       .trait-word:hover u { background-size: 100% 0.9em; }
+     }
+   (0.9em = how tall the band grows; lower it for a subtler effect.) */
 /* Keyboard focus ring (for people navigating with Tab). */
 .trait-word:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 
 
 /* ── 12. Clickable "Accounting" in the subtitle ───────────────
    Links to accounting.html (your coursework). Keeps the grey subtitle
-   colour, and the band grows on hover like the intro words. */
+   colour and its thin underline; like the intro words, it doesn't
+   highlight on hover or click. To turn the hover highlight back on,
+   paste this in:
+     .study a:hover u { background-size: 100% 0.9em; } */
 .study a {
   color: inherit;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;   /* no grey flash when tapped on phones */
 }
 .study a u {
   transition: background-size 0.25s ease;
-}
-.study a:hover u,
-.study a:focus-visible u {
-  background-size: 100% 0.9em;
 }
 .study a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
