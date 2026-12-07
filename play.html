@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- ═══════════════════════════════════════════════════════════════
+     play.html — favourite places, photos and food
+
+       • Looks: home.css (shared header/footer/colours) + play.css (this page)
+       • The photos, places and descriptions → js/play.js (the PHOTOS list)
+
+     Sections, top to bottom:
+       1. Header          same as the other pages
+       2. Quote           Dorothea Lange quote + Places / Food switch
+       3. Photo carousel  Instax-style prints in a loop; click one to flip it
+       4. Footer
+     ═══════════════════════════════════════════════════════════════ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- viewport-fit=cover lets the page reach the very top and bottom edges of iPhones;
+       theme-color tints the phone's browser bars the same oat colour as the page. -->
+  <meta name="theme-color" content="#F5F0E8">
+  <!-- Text on the browser tab. -->
+  <title>Play · Rongpeng Zhou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pangolin&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <!-- home.css first (shared styles), then play.css (this page's layout). Keep this order. -->
+  <link rel="stylesheet" href="css/home.css?v=5">
+  <link rel="stylesheet" href="css/play.css?v=16">
+</head>
+<body>
+
+  <main class="page play-page">
+
+    <!-- ───────── 1. Header ─────────
+         Same as the homepage. If you change the nav there, change it here too.
+         aria-current="page" marks "Play" as the page you're on (it stays underlined). -->
+    <header class="top">
+      <div class="topbar">
+        <a class="home-link" href="index.html">Rongpeng Zhou</a>
+        <nav class="nav" aria-label="Main">
+          <a href="about.html">About</a>
+          <a href="work.html">Work</a>
+          <a href="play.html" aria-current="page">Play</a>
+          <!-- Contact dropdown (open/close in js/nav.js, styles in section 3 of home.css). -->
+          <div class="contact-menu">
+            <button class="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-list">Contact <span class="caret" aria-hidden="true">▾</span></button>
+            <div class="contact-list" id="contact-list" hidden>
+              <a href="mailto:ares.rongpeng.zhou07@gmail.com">Email</a>
+              <a href="https://www.linkedin.com/in/zhourongpeng" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ───────── 2. Quote ───────── -->
+    <section class="play-intro">
+      <blockquote class="quote">
+        <p>“Photography takes an instant out of time, altering life by holding it still.”</p>
+        <footer class="quote-by">— Dorothea Lange</footer>
+      </blockquote>
+      <!-- Short line above the Places / Food switch. Change the text freely. -->
+      <p class="play-desc">Here is a collection of some of my favourite photos!</p>
+      <!-- Switch between the two photo sets (lists are in js/play.js).
+           HIDDEN FOR NOW: the word "hidden" below hides it, so only Places shows.
+           To bring the Food switch back, delete the word hidden. -->
+      <div class="play-tabs" role="group" aria-label="Show photos of" hidden>
+        <button class="play-tab" type="button" data-set="places" aria-pressed="true">Places</button>
+        <span class="play-tabs-sep" aria-hidden="true">/</span>
+        <button class="play-tab" type="button" data-set="food" aria-pressed="false">Food</button>
+      </div>
+    </section>
+
+    <!-- ───────── 3. Photo carousel ─────────
+         The prints are added by js/play.js. To add, remove or change a photo,
+         edit the PHOTOS list at the top of that file; nothing here needs to change. -->
+    <section class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Favourite places, photos and food">
+      <button class="carousel-arrow prev" type="button" aria-label="Previous photo">«</button>
+      <div class="carousel-track" id="carousel-track"></div>
+      <button class="carousel-arrow next" type="button" aria-label="Next photo">»</button>
+    </section>
+
+  </main>
+
+  <!-- ───────── 4. Footer ─────────
+       Same as the homepage. If you change the footer there, change it here too. -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <p class="footer-name">Rongpeng Zhou</p>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-label">Let's Connect</p>
+          <a href="mailto:ares.rongpeng.zhou07@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/zhourongpeng" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-label">Pages</p>
+          <a href="about.html">About</a>
+          <a href="work.html">Work</a>
+          <a href="play.html">Play</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-note">Built with unhealthy amounts of coffee &amp; love</p>
+      <p class="footer-note">© <span id="year">2026</span> Rongpeng Zhou</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="js/nav.js"></script>
+  <script src="js/play.js?v=25"></script>
+</body>
+</html>

@@ -75,12 +75,12 @@ const ITEMS = {
         "Here is a collection of my favourite songs, I hope you enjoy them as much as I do."
   },
   icecream: {
-    title: "Foodie",
+    title: "Food",
     photo: "images/cards/Icecream.jpg",
     place: "Guernsey Farms Dairy",
     location: "Northville, Michigan",
     desc: "Smile, theres nothing ice cream can't solve! " +
-        "My stories sometimes start with food and always end with a sweet treat."
+        "Many of my stories start over food and always ends with a sweet treat."
   },
   badminton: {
     title: "Badminton",

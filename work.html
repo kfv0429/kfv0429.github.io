@@ -7,8 +7,7 @@
 
      Sections, top to bottom:
        1. Header         same as the homepage
-       2. Quote + intro  the Dr. Seuss quote and the one-line description;
-                         the underlined words jump to the sections below
+       2. Quote + photo  the Dr. Seuss quote and the library photo
        3. Professional
        4. Leadership & Activities
        5. Projects
@@ -20,14 +19,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- viewport-fit=cover lets the page reach the very top and bottom edges of iPhones;
+       theme-color tints the phone's browser bars the same oat colour as the page. -->
+  <meta name="theme-color" content="#F5F0E8">
   <!-- Text on the browser tab. -->
   <title>Work · Rongpeng Zhou</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pangolin&family=Patrick+Hand&display=swap" rel="stylesheet">
   <!-- home.css first (shared styles), then work.css (this page's layout). Keep this order. -->
-  <link rel="stylesheet" href="css/home.css?v=2">
+  <link rel="stylesheet" href="css/home.css?v=5">
   <link rel="stylesheet" href="css/work.css?v=3">
 </head>
 <body>
@@ -56,10 +58,10 @@
       </div>
     </header>
 
-    <!-- ───────── 2. Quote + intro ─────────
+    <!-- ───────── 2. Quote + photo ─────────
          Wrap words in <u>…</u> to give them the highlighter band. -->
     <section class="work-intro">
-      <!-- Left column: quote + intro line. Right column: the photo (on phones
+      <!-- Left column: quote. Right column: the photo (on phones
            the photo moves below). Layout is in section 2 of work.css. -->
       <div class="intro-text">
       <blockquote class="quote">
@@ -67,15 +69,6 @@
         The more that you learn, the more places you’ll go.”</p>
         <footer class="quote-by">— Dr. Seuss</footer>
       </blockquote>
-
-      <!-- Each underlined word jumps to its section below (href="#id" must
-           match the id on that section). -->
-      <p class="work-lede">
-        Here is a collection of my
-        <a href="#professional"><u>professional</u></a> and
-        <a href="#leadership"><u>leadership</u></a> experience, as well as some
-        <a href="#projects"><u>projects</u></a>!
-      </p>
       </div>
 
       <!-- Photo beside the quote. To change it: put a new photo in images/work,
