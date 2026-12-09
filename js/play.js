@@ -167,7 +167,7 @@ const PLACES = [
   {
     photo: "images/play/library-reading-room.jpg",
     date: "",
-    place: "Baker Tower",          // TODO: the library's name
+    place: "Baker Tower, Dartmouth College",          // TODO: the library's name
     location: "Hanover, New Hampshire",       // TODO: the city
     title: "Library reading room",
     desc: "",
