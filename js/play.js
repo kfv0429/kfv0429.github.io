@@ -19,6 +19,7 @@
    - date (optional): shown small after the place on the top-left
    - location: the city, shown on the bottom-right of the print
    - title + desc: shown on the BACK of the print when it's clicked
+     (leave desc "" and that print won't flip)
      (in desc, \n starts a new line; \n\n leaves a blank line)
 
    Formatting rules: keep the text inside "double quotes", and keep the
@@ -27,23 +28,34 @@
    ───────────────────────────────────────────── */
 const PLACES = [
   {
+    photo: "images/play/aurora-campus.jpg",
+    date: "",
+    place: "Walter Library, University of Minnesota",
+    location: "Minneapolis, Minnesota",
+    title: "Northern lights",
+    desc: "",
+  },
+  {
     photo: "images/play/badminton-medals.jpg",
     date: "",
     place: "Université de Moncton",
     location: "Moncton, Canada",
     title: "Live Laugh Love",
-    desc: "My last domestic competition.\n\nTo 雨苗姐，\nThank you for being a friend, training partner and someone I could ALWAYS rely on. " + "Through our talks, I not only grew as an athlete, but also matured as a person. I will forever cherish the rants, late night talks, net games and our 3 year long bet :). The only thing I won't miss is the controlling IYKYK.",
+    showTitle: true,     // show the title as a heading on the back of this print
+    desc: "My last domestic competition.\n\nTo 雨苗姐，\n\nThank you for being a friend, training partner and someone I could ALWAYS rely on. " + "Through our talks, I not only grew as an athlete, but also matured as a person. I will forever cherish the rants, late night talks, net games and our 3 year long bet :). The only thing I won't miss is the controlling IYKYK."+ "\n\nWith love - Ares",
   },
   {
     photo: "images/play/arches.jpg",
+    flip: false,         // description hidden for now; delete this line to show it again
     date: "",
     place: "Virani Hall, Rice University",
     location: "Houston, Texas",
     title: "Virani Hall",
-    desc: ""
+    desc: "Beer bike, traffic cone on willy, and the baker 13. The unique traditions and exceptionally close knit community gave Rice a special feeling. "
   },
   {
     photo: "images/play/peru-sunset.jpg",
+    flip: false,         // description hidden for now; delete this line to show it again
     place: "Larcomar",
     location: "Lima, Peru",
     title: "Larcomar sunset",
@@ -57,7 +69,7 @@ const PLACES = [
     place: "Kinlock Beach",
     location: "Stratford, Canada",
     title: "Red sand beach",
-    desc: "A short description of this place goes here.",
+    desc: "",
   },
   {
     photo: "images/play/badminton-celebration.jpg",
@@ -65,7 +77,7 @@ const PLACES = [
     place: "VIDENA - Multi-Sports Centre 1",
     location: "Lima, Peru",
     title: "Badminton",
-    desc: "A short description of this moment goes here.",
+    desc: "",
   },
   {
     photo: "images/play/michigan-law-library.jpg",
@@ -73,7 +85,7 @@ const PLACES = [
     place: "University of Michigan Law Library",
     location: "Ann Arbor, Michigan",
     title: "Michigan Law Library",
-    desc: "A short description of this place goes here.",
+    desc: "",
   },
   {
     photo: "images/play/lake-sunset.jpg",
@@ -81,7 +93,7 @@ const PLACES = [
     place: "Reaune Park",
     location: "Windsor, Canada",
     title: "Sunset on the water",
-    desc: "A short description of this place goes here.",
+    desc: "",
   },
   {
     photo: "images/play/northwestern-law.jpg",
@@ -92,20 +104,12 @@ const PLACES = [
     desc: "",
   },
   {
-    photo: "images/play/aurora-campus.jpg",
-    date: "",
-    place: "Walter Library, University of Minnesota",
-    location: "Minneapolis, Minnesota",
-    title: "Northern lights",
-    desc: "A short description of this place goes here.",
-  },
-  {
     photo: "images/play/marseille-vieux-port.jpg",
     date: "",
     place: "13000 Rue Henri Tasso",
     location: "Marseille, France",
     title: "Vieux-Port",
-    desc: "A short description of this place goes here.",
+    desc: "",
   },
   {
     photo: "images/play/barcelona-avinguda-gaudi.jpg?v=2",
@@ -114,7 +118,7 @@ const PLACES = [
     place: "Sagrada Família",
     location: "Barcelona, Spain",
     title: "Avinguda de Gaudí",
-    desc: "A short description of this place goes here.",
+    desc: "",
   },
   {
     photo: "images/play/aguascalientes-san-antonio.jpg",
@@ -122,7 +126,7 @@ const PLACES = [
     place: "Catedral de Aguascalientes",
     location: "Aguascalientes, Mexico",
     title: "Templo de San Antonio",
-    desc: "A short description of this place goes here.",
+    desc: "",
   },
   {
     photo: "images/play/santa-monica-beach.jpg",
@@ -130,7 +134,7 @@ const PLACES = [
     place: "Santa Monica Pier",
     location: "Santa Monica, California",
     title: "Santa Monica Beach",
-    desc: "A short description of this place goes here.",
+    desc: "",
   },
   {
     photo: "images/play/night-blossoms.jpg",
@@ -146,7 +150,7 @@ const PLACES = [
     place: "三坊七巷 - Heart Tree",
     location: "Fuzhou, China",
     title: "Three Lanes and Seven Alleys",
-    desc: "A short description of this place goes here.",
+    desc: "",
   },
   {
     photo: "images/play/marseille-harbour.jpg",
@@ -154,7 +158,7 @@ const PLACES = [
     place: "Le Vieux porte ",
     location: "Marseille, France",
     title: "Marseille harbour",
-    desc: "A short description of this place goes here.",
+    desc: "",
   },
   {
     photo: "images/play/snow-cart.jpg",
@@ -162,7 +166,7 @@ const PLACES = [
     place: "Riverside Badminton and Tennis Club",
     location: "Saskatoon, Canada",
     title: "Snow day",
-    desc: "A short description of this place goes here.",
+    desc: "",
   },
   {
     photo: "images/play/library-reading-room.jpg",
@@ -178,7 +182,7 @@ const PLACES = [
     place: "Beinecke Library, Yale University",
     location: "New Haven, Connecticut",
     title: "Beinecke Library",
-    desc: "A short description of this place goes here.",
+    desc: "",
   },
 ];
 
@@ -230,8 +234,16 @@ const FOOD = [
 ];
 
 /* Click the middle print to flip it over and read its title + description?
-   false = off (the photo just stays put); true = on. */
-const FLIP_ON_CLICK = false;
+   false = off (the photo just stays put); true = on.
+   Only prints with a desc flip; ones with desc: "" just stay put.
+   To hide one print's description without deleting it, add flip: false, */
+const FLIP_ON_CLICK = true;
+
+/* Show each print's title as a heading on its back? false = no heading,
+   just the description. To show it on just one print, add
+   showTitle: true, to that print in the list above. (The title is still used as the photo's
+   description for screen readers.) */
+const SHOW_BACK_TITLE = false;
 
 /* How many prints show on EACH side of the middle one (2 = five in view). */
 const SIDE_COUNT = 2;
@@ -283,17 +295,22 @@ function makeCard(item, i) {
   front.append(img, strip);
 
   flip.append(front);
-  if (FLIP_ON_CLICK) {
+  const canFlip = FLIP_ON_CLICK && Boolean(item.desc) && item.flip !== false;
+  if (canFlip) {
+    card.classList.add("can-flip");
     const back = document.createElement("div");
     back.className = "print-face print-back";
-    const title = document.createElement("h2");
-    title.textContent = item.title;
     const desc = document.createElement("p");
     desc.textContent = item.desc;
     const where = document.createElement("p");
     where.className = "print-back-where";
     where.textContent = [item.date, item.location].filter(Boolean).join(" · ");
-    back.append(title, desc, where);
+    if (SHOW_BACK_TITLE || item.showTitle) {
+      const title = document.createElement("h2");
+      title.textContent = item.title;
+      back.append(title);
+    }
+    back.append(desc, where);
     flip.append(back);
   }
   card.append(flip);
@@ -302,7 +319,7 @@ function makeCard(item, i) {
   // the middle print to flip it).
   card.addEventListener("click", () => {
     if (i !== current) go(i);
-    else if (FLIP_ON_CLICK) card.classList.toggle("flipped");
+    else if (canFlip) card.classList.toggle("flipped");
   });
   return card;
 }

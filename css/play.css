@@ -159,6 +159,7 @@
   transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
 }
 .print.is-current { transform: none; cursor: default; }
+.print.is-current.can-flip { cursor: pointer; }   /* middle print with a description: clickable */
 .print.is-hidden { opacity: 0; pointer-events: none; }
 
 /* The flipping part. */
@@ -246,28 +247,29 @@
 /* Back: title, description and where it was. */
 .print-back {
   transform: rotateY(180deg);
-  padding: 12% 11%;
+  padding: 9% 9%;               /* space between the text and the card's edge */
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   text-align: left;
   overflow-y: auto;
 }
 .print-back h2 {
   font-family: "Pangolin", cursive;
   font-weight: 400;
-  font-size: calc(var(--card) * 0.095);
+  font-size: calc(var(--card) * 0.07);    /* title size on the back; raise for bigger */
   line-height: 1.15;
   color: var(--ink);
 }
 .print-back p {
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 14px;              /* description size on the back */
+  line-height: 1.45;
   color: #444;
   white-space: pre-line;      /* \n in a description starts a new line */
 }
 .print-back .print-back-where {
   margin-top: auto;
+  text-align: right;            /* bottom-right corner of the back */
   font-family: "Patrick Hand", cursive;
   font-size: 16px;
   color: var(--muted);
