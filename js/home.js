@@ -107,7 +107,7 @@ const ITEMS = {
   storyteller: {
     title: "Storyteller",
     photo: "images/cards/storyteller.jpg",
-    desc: "Everyone has a unique story to tell, and yet ours just intersected. Hi, I'm Ares, and this is my story. What's yours?",
+    desc: "Everyone has a unique life/storu, and yet ours just intersected. Hi, I'm Ares, and this is my story. What's yours?",
   },
 };
 

@@ -42,7 +42,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pangolin&family=Patrick+Hand&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 
   <!-- All the styling for this page. -->
-  <link rel="stylesheet" href="css/home.css?v=9">
+  <link rel="stylesheet" href="css/home.css?v=13">
 </head>
 <body>
 
@@ -68,7 +68,13 @@
         <!-- Nav links.
              To add a page: copy one <a> line, change href (the file) and the text.
              Remember to update the "Pages" list in the footer too. -->
-        <nav class="nav" aria-label="Main">
+        <!-- Phone menu button (three lines). Only shows on phones, on this page;
+             tapping it opens the nav below as a dropdown. Styles are in
+             section 7c of home.css, the open/close is in js/nav.js. -->
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="main-nav" aria-label="Main">
           <a href="about.html">About</a>
           <a href="work.html">Work</a>
           <a href="play.html">Play</a>
@@ -246,7 +252,7 @@
     <div class="footer-bottom">
       <!-- Edit this message to whatever you like.
            (&amp; is how you write "&" in HTML.) -->
-      <p class="footer-note">Built with unhealthy amounts of coffee &amp; love</p>
+      <p class="footer-note">With questionable amounts of coffee and love</p>
       <!-- The year updates itself automatically (see the end of home.js);
            2026 is only a fallback. -->
       <p class="footer-note">© <span id="year">2026</span> Rongpeng Zhou</p>
@@ -256,6 +262,6 @@
   <!-- Loads the click behaviour. Keep this at the end of <body> so the page
        content exists before the script runs. -->
   <script src="js/home.js?v=2"></script>
-  <script src="js/nav.js?v=2"></script>
+  <script src="js/nav.js?v=3"></script>
 </body>
 </html>

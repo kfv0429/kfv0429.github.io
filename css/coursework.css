@@ -118,29 +118,35 @@
 
 
 /* ── 3. Course list ───────────────────────────────────────────
-   Each course is one card: code + term on top, then the course name
-   on the left with the grade on the right. */
+   Each course is one card, everything centered: "code · term · grade"
+   on top, then the course name underneath. */
 .course-list {
   list-style: none;
   display: grid;
   gap: 1rem;                  /* space between course cards */
   margin-top: 2.5rem;
+  grid-auto-rows: 1fr;        /* every card is as tall as the tallest one; delete to let each card fit its own text */
 }
 
 .course {
+  display: flex;              /* centres the text up-and-down in the card */
+  flex-direction: column;
+  justify-content: center;
   border: 1.5px solid var(--ink);
   border-radius: var(--radius);
   padding: 1.25rem 1.5rem;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.course[hidden] { display: none; }   /* keeps filtered-out cards hidden (needed because of display: flex above) */
 /* Small lift on hover. Delete these two lines to turn it off. */
 .course:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06); }
 
-/* Top row: course code on the left, term on the right. */
+/* Top line: course code · term, centered. */
 .course-top {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 0.75rem;           /* gap between lines if it wraps, gap around the dots */
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 12px;
   letter-spacing: 0.12em;
@@ -148,12 +154,13 @@
   color: var(--muted);
 }
 
-/* Second row: course name on the left, grade on the right. */
+/* The dots between the course code, the term and the grade. */
+.course-code::after { content: "·"; margin-left: 0.75rem; }
+.course-grade::before { content: "·"; margin-right: 0.75rem; }
+
+/* Second line: the course name, centered. */
 .course-main {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
+  text-align: center;
   margin-top: 6px;
 }
 
@@ -164,21 +171,7 @@
   line-height: 1.25;
 }
 
-/* The grade: a small rounded badge outlined in the underline colour.
-   To make it a solid pink badge instead, add:  background: var(--underline); color: #fff; */
-.course-grade {
-  flex-shrink: 0;             /* never squashed by a long course name */
-  min-width: 3rem;
-  text-align: center;
-  font-family: "Pangolin", cursive;
-  font-size: 22px;
-  line-height: 1;
-  padding: 8px 12px;
-  border: 1.5px solid var(--underline);
-  border-radius: 999px;
-}
-
-/* Text that only screen readers announce (the hidden "Grade: " label). */
+/* Text that only screen readers announce (not used right now; kept for later). */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -213,7 +206,27 @@
   .page-lede { font-size: 16px; }
   .course { padding: 1rem 1.1rem; }
   .course-name { font-size: 20px; }
-  .course-grade { font-size: 19px; padding: 6px 10px; }
+
+  /* Filters on phones: the subject buttons stack vertically on the left,
+     and the sort button sits on the right, level with the first one. */
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr auto;  /* left: subject buttons, right: sort */
+    gap: 8px;
+    align-items: start;
+  }
+  .filter-group { display: contents; } /* lets its buttons sit directly in the grid */
+  .chip { grid-column: 1 / -1; justify-self: start; }   /* own line each, may use the full width */
+  .chip:first-child { grid-column: 1; }                  /* the first button shares the top line with sort */
+  .sort-toggle { grid-column: 2; grid-row: 1; justify-self: end; margin-left: 0; }
+  .chip, .sort-toggle { white-space: nowrap; }           /* keep each label on one line */
+}
+
+/* Very narrow phones: tighter top line so "code · term · grade" fits on one line. */
+@media (max-width: 360px) {
+  .course-top { column-gap: 0.4rem; letter-spacing: 0.06em; }
+  .course-code::after { margin-left: 0.4rem; }
+  .course-grade::before { margin-right: 0.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

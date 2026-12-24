@@ -8,7 +8,7 @@
      4. Intro sentence
      5. The five things (icon buttons)
      6. Stage: photo collage + detail card
-     7. Mobile layout (screens ≤ 640px)
+     7. Mobile layout (screens ≤ 640px)  (7c = phone menu button)
      8. Footer
      9. Reduced-motion settings
     10. Highlighter band (name + intro words)
@@ -122,8 +122,11 @@ img { display: block; max-width: 100%; }
   transition: opacity 0.2s ease, transform 0.2s ease;  /* speed of the swap fade */
 }
 /* Small tilt on hover as a hint that it's clickable, like the icons.
-   Change -1.5deg to 0deg to turn it off. */
-.name-toggle:hover { transform: rotate(-1.5deg); }
+   Change -1.5deg to 0deg to turn it off. Only on computers (mouse/trackpad):
+   phones treat a tap as a hover that never ends, which left the name stuck tilted. */
+@media (hover: hover) {
+  .name-toggle:hover { transform: rotate(-1.5deg); }
+}
 /* Keyboard focus ring (for people navigating with Tab). */
 .name-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 /* Added by home.js mid-swap: the name fades out and lifts slightly, then comes back. */
@@ -367,6 +370,20 @@ img { display: block; max-width: 100%; }
   .thing:focus-visible .label {
     opacity: 1;
     transform: translate(-50%, 2px); /* slides down a touch as it appears */
+  }
+
+  /* The two lowered icons (2nd and 4th: Photography, Foodie) show their
+     name ABOVE the icon instead, so the collage underneath doesn't cover it. */
+  .five li:nth-child(even) .label {
+    top: auto;
+    bottom: 100%;                    /* just above the icon */
+    margin-top: 0;
+    margin-bottom: 4px;
+    transform: translate(-50%, 2px);
+  }
+  .five li:nth-child(even) .thing:hover .label,
+  .five li:nth-child(even) .thing:focus-visible .label {
+    transform: translate(-50%, -2px); /* slides up a touch as it appears */
   }
 }
 
@@ -811,6 +828,90 @@ img { display: block; max-width: 100%; }
 }
 
 
+/* ── 7c. Phone menu (homepage only) ─────────────────────────────
+   On phones the homepage hides About / Work / Play / Contact behind a
+   three-line menu button in the top-right corner. Tapping it opens them
+   as a dropdown card (open/close is in js/nav.js). Other pages keep
+   their normal nav row. To undo: delete this block and the
+   .menu-toggle button in index.html. */
+.menu-toggle { display: none; }      /* hidden on computers */
+
+@media (max-width: 640px) {
+  .home .top { position: relative; } /* the dropdown is placed inside this box */
+
+  /* The button: three 22px-wide lines, 5px apart. */
+  .home .menu-toggle {
+    all: unset;
+    grid-column: 2; grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 22px;
+    padding: 8px 4px;                /* bigger tap area */
+    margin-top: -2px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .home .menu-toggle span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+  .home .menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  /* When open, the three lines turn into an ✕. */
+  .home .menu-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .home .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  .home .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* The nav becomes a card under the button (same look as the Contact card).
+     .has-menu is added by nav.js, so the links still show if JS is off. */
+  .home .has-menu .nav { display: none; }
+  .home .has-menu.menu-open .nav {
+    display: flex;
+    position: absolute;
+    top: 42px;                       /* gap below the button */
+    right: 0;
+    z-index: 30;                     /* above the photos */
+    min-width: 160px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px;
+    background: var(--bg);
+    border: 1.5px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  }
+  .home .has-menu .nav > a,
+  .home .has-menu .contact-toggle {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .home .has-menu .nav a::after,
+  .home .has-menu .contact-toggle::after { display: none; }   /* no underline inside the card */
+  .home .has-menu .nav a:hover,
+  .home .has-menu .contact-toggle:hover { background: #fbf3f4; }
+
+  /* Contact's Email / LinkedIn open inside the card, indented, instead
+     of as a second floating card. */
+  .home .has-menu .contact-list {
+    position: static;
+    min-width: 0;
+    padding: 0 0 0 12px;
+    border: none;
+    box-shadow: none;
+    background: none;
+  }
+  .home .has-menu .contact-list[hidden] { display: none; }
+  .home .has-menu .contact-list a { font-size: 15px; color: var(--muted); }
+}
+
+
 /* ── 8. Footer ─────────────────────────────────────────────────
    Big name on the left, link columns on the right, small notes at the bottom.
    The three variables below only apply inside the footer. */
@@ -890,7 +991,7 @@ img { display: block; max-width: 100%; }
 
 .footer-note {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 10px;             /* was 12px */
   letter-spacing: 0.12em;
   text-transform: uppercase;   /* remove this line to keep your original capitalisation */
 }
@@ -907,7 +1008,7 @@ img { display: block; max-width: 100%; }
    motion (an accessibility setting). Keep this. */
 @media (prefers-reduced-motion: reduce) {
   .page, .icon img { animation: none; }
-  .contact-toggle::after, .caret { transition: none; }
+  .contact-toggle::after, .caret, .menu-toggle span { transition: none; }
   .stage, .icon, .tile img, .name-toggle, .trait-word u, .study a u { transition: none; }
 }
 
