@@ -1,32 +1,43 @@
-# Rongpeng Zhou — personal website
+# rongpengzhou.com
 
-Where to find things:
+The personal website of Rongpeng (Ares) Zhou: [rongpengzhou.com](https://rongpengzhou.com)
+
+Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
+
+## Pages
+
+| Page | What it is | Styles | Script |
+| --- | --- | --- | --- |
+| `index.html` | Homepage | `css/home.css` | `js/home.js` |
+| `about.html` | About | `css/about.css` | |
+| `work.html` | Experience, leadership and projects | `css/work.css` | `js/work.js` |
+| `play.html` | Photo carousel | `css/play.css` | `js/play.js` |
+| `accounting.html` | Relevant coursework | `css/coursework.css` | `js/coursework.js` |
+
+Every page also loads `css/home.css` (shared colours, header and footer) and
+`js/nav.js` (Contact menu and clean page addresses).
+
+## Images
 
 ```
-index.html          Homepage (open this in Live Preview)
-accounting.html     Relevant Coursework page (linked from "Accounting")
-work.html           Older one-page version of the site
-
-css/                How things LOOK (colours, sizes, layout)
-  home.css            Homepage + shared header/footer/colours (--underline lives here)
-  coursework.css      Extra styles for accounting.html
-  work.css            Styles for work.html
-
-js/                 How things BEHAVE (clicks, card text)
-  home.js             Homepage: the ITEMS list (card titles, descriptions,
-                      photos, Spotify link), name swap, opening/closing cards
-
 images/
-  cards/              Photos shown in the detail cards (icons + the 3 words)
-  collage/            The 6 photos in the homepage collage
-  logos/              Company/club logos used on work.html
-  originals/          Full-size backups of photos that were resized/cropped
-                      (not used by the site; safe to keep or delete)
+  about/     About page photos
+  cards/     Homepage detail cards
+  collage/   Homepage collage (6 photos)
+  icons/     Homepage icon buttons
+  logos/     Company and club logos on the Work page
+  play/      Play page photos
+  work/      Work page photo
 ```
 
-Quick guide:
-- Change words on the page → the `.html` file
-- Change a card's title/description/photo → `ITEMS` in `js/home.js`
-- Change colours or sizes → `css/home.css`
-- Add a photo → drop it in the right `images/` folder, then use a path like
-  `images/cards/MyPhoto.jpg`
+## Common edits
+
+- **Words on a page:** edit that page's `.html` file
+- **Homepage cards:** edit `ITEMS` in `js/home.js`
+- **Play photos:** edit `PLACES` in `js/play.js`
+- **Colours and shared styles:** edit `css/home.css`
+- **Nav or footer:** change it in all five `.html` files
+- **CSS or JS not updating:** raise the `?v=` number where the page loads the file
+
+Name new images in lowercase with hyphens (`lake-sunset.jpg`), and remove
+location data from photos before adding them.

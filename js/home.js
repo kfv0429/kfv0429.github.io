@@ -18,7 +18,6 @@
 /* ─────────────────────────────────────────────
    The cards: five things (icons) + three traits (intro words).
    Both kinds work exactly the same way.
-   TODO: fill in your real photos, dates, places and descriptions.
    - photo: path to an image (leave "" to show a placeholder box)
    - focus (optional): which part of the photo stays in view when it's
      cropped, as "left/right% top/bottom%". "center 50%" = the middle
@@ -47,7 +46,7 @@
 const ITEMS = {
   coffee: {
     title: "Coffee",
-    photo: "images/cards/Coffee-2.jpg",
+    photo: "images/cards/coffee.jpg",
     focus: "center 62%",   // which part of the photo stays in view when cropped (here: the poster)
     place: "Buttermilk",   // shop name shown in the grey line
     location: "Naperville, Illinois",
@@ -56,7 +55,7 @@ const ITEMS = {
   },
   fuji: {
     title: "Photography",
-    photo: "images/cards/Photography.jpg",
+    photo: "images/cards/photography.jpg",
     place: "Santa Monica Pier",   // camera name shown in the grey line (bottom right)
     location: "Santa Monica, California",
     desc: "In the hustle and bustle of life, photographs capture moments that might otherwise slip away. " +
@@ -66,7 +65,7 @@ const ITEMS = {
     title: "Music",
     photo: "", // not used while spotify (below) is filled in
     // Shows a playable Spotify player instead of a photo.
-    // TODO: paste your playlist link, e.g. "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
+    // To change it, paste a playlist link, e.g. "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
     // (In Spotify: playlist → ⋯ → Share → Copy link to playlist.)
     // Albums and single songs work too. Leave it "" to show the photo instead.
     spotify: "https://open.spotify.com/playlist/5robZLQnfB5uoWYxhoo7rO?si=b12fae8167ee475a",
@@ -76,7 +75,7 @@ const ITEMS = {
   },
   icecream: {
     title: "Food",
-    photo: "images/cards/Icecream.jpg",
+    photo: "images/cards/ice-cream.jpg",
     place: "Guernsey Farms Dairy",
     location: "Northville, Michigan",
     desc: "Smile, theres nothing ice cream can't solve! " +
@@ -84,7 +83,7 @@ const ITEMS = {
   },
   badminton: {
     title: "Badminton",
-    photo: "images/cards/Badminton-doubles.jpg",
+    photo: "images/cards/badminton-doubles.jpg",
     place: "Gatineau Sports Centre",
     location: "Gatineau, Quebec",
     desc: "What started as a way to lose weight for an chubby 6-year-old has become an irreplaceable part of my life. " +
@@ -96,18 +95,18 @@ const ITEMS = {
      is hidden; add them back if you want one. */
   problemsolver: {
     title: "Problem solver",
-    photo: "images/cards/ProblemSolver.jpeg",
+    photo: "images/cards/problem-solver.jpg",
     desc: "Where's Waldo, thousand-piece puzzles, Sudoku and even A = L + OE. " +
         "I have always found joy in breaking down and solving challenging problems.",
   },
   listener: {
     title: "Listener",
-    photo: "images/cards/Listener.JPG",
+    photo: "images/cards/listener.jpg",
     desc: "A long backstage conversation aided by a disfunctional Google Translate. Two unlikely people. Two opponents. Two listeners. One Lifelong friendship.",
   },
   storyteller: {
     title: "Storyteller",
-    photo: "images/cards/Storyteller.JPG",
+    photo: "images/cards/storyteller.jpg",
     desc: "Everyone has a unique story to tell, and yet ours just intersected. Hi, I'm Ares, and this is my story. What's yours?",
   },
 };
