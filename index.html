@@ -56,7 +56,7 @@
          Your name is a button: clicking it swaps between the two names below
          (the swap itself happens in home.js).
            data-en = English name
-           data-zh = Chinese name   ← TODO: type your Chinese name here
+           data-zh = Chinese name
          The text inside <u> is what shows when the page first loads, so keep
          it the same as data-en. -->
     <header class="top">
@@ -65,7 +65,7 @@
       <div class="topbar">
         <a class="home-link" href="index.html">Rongpeng Zhou</a>
 
-        <!-- Nav links. about.html and play.html don't exist yet; create them when you're ready.
+        <!-- Nav links.
              To add a page: copy one <a> line, change href (the file) and the text.
              Remember to update the "Pages" list in the footer too. -->
         <nav class="nav" aria-label="Main">
@@ -191,8 +191,7 @@
          Only one of the two is visible at a time; home.js switches between them. -->
     <section class="stage" id="stage" aria-live="polite">
 
-      <!-- Collage. TODO: swap these for whatever photos you pick.
-           The layout is set up for exactly 6 tiles (see .collage in home.css).
+      <!-- Collage. The layout is set up for exactly 6 tiles (see .collage in home.css).
            Tile 1 is the big one, tile 3 is the tall one (a portrait photo works
            best there), and tile 6 is the wide one.
 
@@ -203,8 +202,8 @@
         <figure class="tile"><img src="images/collage/badminton-gym.jpg?v=2" alt="Jumping for a smash in front of a crowd"></figure>
         <figure class="tile"><img src="images/collage/barcelona-croissant.jpg?v=4" alt="A croissant in Barcelona"></figure>
         <figure class="tile"><img src="images/collage/aurora-pink.jpg?v=4" alt="Pink and green northern lights over a lake"></figure>
-        <figure class="tile"><img src="images/collage/peru.JPG?v=4" alt="Sunset over the coast"></figure>
-        <figure class="tile"><img src="images/collage/MasterHa.jpg?v=4" alt="A plate of food"></figure>
+        <figure class="tile"><img src="images/collage/peru.jpg?v=4" alt="Sunset over the coast"></figure>
+        <figure class="tile"><img src="images/collage/master-ha.jpg?v=4" alt="A plate of food"></figure>
         <figure class="tile"><img src="images/collage/shoe-wire.jpg?v=4" alt="Sneakers hanging from a wire between the trees"></figure>
       </div>
 
@@ -251,7 +250,7 @@
     </div>
 
     <div class="footer-bottom">
-      <!-- TODO: edit this message to whatever you like.
+      <!-- Edit this message to whatever you like.
            (&amp; is how you write "&" in HTML.) -->
       <p class="footer-note">Built with unhealthy amounts of coffee &amp; love</p>
       <!-- The year updates itself automatically (see the end of home.js);
@@ -262,7 +261,7 @@
 
   <!-- Loads the click behaviour. Keep this at the end of <body> so the page
        content exists before the script runs. -->
-  <script src="js/home.js"></script>
+  <script src="js/home.js?v=2"></script>
   <script src="js/nav.js?v=2"></script>
 </body>
 </html>

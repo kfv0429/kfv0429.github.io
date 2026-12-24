@@ -10,7 +10,6 @@
    clicking "Food" under the quote. Both work the same way.
    The prints, in order. The carousel loops: after the last one
    comes the first one again.
-   TODO: swap these for your own favourite places, photos and food.
    - photo: path to the image (portrait photos fit the print best)
    - focus (optional): which part of the photo stays in view when it's
      cropped, e.g. "center 30%" = nearer the top
@@ -139,8 +138,8 @@ const PLACES = [
   {
     photo: "images/play/night-blossoms.jpg",
     date: "",
-    place: "Smith Hall, University of Minnesota",          // TODO: where this was taken
-    location: "Minneapolis, Minnesota",       // TODO: the city
+    place: "Smith Hall, University of Minnesota",
+    location: "Minneapolis, Minnesota",
     title: "Blossoms at night",
     desc: "",
   },
@@ -171,8 +170,8 @@ const PLACES = [
   {
     photo: "images/play/library-reading-room.jpg",
     date: "",
-    place: "Baker Tower, Dartmouth College",          // TODO: the library's name
-    location: "Hanover, New Hampshire",       // TODO: the city
+    place: "Baker Tower, Dartmouth College",
+    location: "Hanover, New Hampshire",
     title: "Library reading room",
     desc: "",
   },
@@ -186,8 +185,8 @@ const PLACES = [
   },
 ];
 
-/* The "Food" set. TODO: swap these for your own food photos and fill in
-   the place (restaurant / café) and location (city). */
+/* The "Food" set. Hidden for now (see play.html).
+   TODO before showing it: fill in the place (restaurant / café) and location (city). */
 const FOOD = [
   {
     photo: "images/play/buttermilk-coffee.jpg",
@@ -211,21 +210,21 @@ const FOOD = [
     desc: "",
   },
   {
-    photo: "images/collage/MasterHa.jpg",
+    photo: "images/collage/master-ha.jpg",
     place: "",
     location: "",
     title: "Dinner",
     desc: "",
   },
   {
-    photo: "images/cards/Coffee-2.jpg",
+    photo: "images/cards/coffee.jpg",
     place: "",
     location: "",
     title: "Coffee",
     desc: "",
   },
   {
-    photo: "images/cards/Icecream.jpg",
+    photo: "images/cards/ice-cream.jpg",
     place: "",
     location: "",
     title: "Ice cream",
