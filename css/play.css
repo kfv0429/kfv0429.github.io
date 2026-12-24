@@ -9,7 +9,7 @@
      2. Quote + intro
      3. Carousel (arrows, positions of the prints)
      4. The prints (Instax-style frame, flip to the back)
-     5. Hint
+     5. Reduced motion
      6. Mobile
    ═══════════════════════════════════════════════════════════════ */
 
@@ -33,8 +33,6 @@
   color: var(--ink);
   text-wrap: balance;
 }
-/* Each line of the Pooh conversation on its own line. */
-.quote .line { display: block; }
 .quote-by {
   margin-top: 12px;
   font-family: "Patrick Hand", cursive;
@@ -73,15 +71,6 @@
   font-family: "Patrick Hand", cursive;
   font-size: 19px;
   color: #444;
-}
-
-.play-lede {
-  margin: 1.5rem auto 0;
-  max-width: 620px;
-  font-size: 17px;
-  line-height: 1.5;
-  color: #444;
-  text-wrap: balance;
 }
 
 
@@ -279,15 +268,7 @@
 .print:focus-visible .print-face { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 
-/* ── 5. Hint ───────────────────────────────────────────────── */
-.carousel-hint {
-  margin-top: 0.75rem;
-  text-align: center;
-  font-family: "Patrick Hand", cursive;
-  font-size: 17px;
-  color: var(--muted);
-}
-
+/* ── 5. Reduced motion ─────────────────────────────────────── */
 /* Anyone who has "reduce motion" turned on: no sliding or flipping animation. */
 @media (prefers-reduced-motion: reduce) {
   .print, .print-flip { transition: none; }
@@ -306,7 +287,6 @@
   .play-intro { margin-top: 2.5rem; }
   .quote p { font-size: 38px; }    /* quote size on phones */
   .quote-by { font-size: 21px; }
-  .play-lede { font-size: 16px; }
 
   /* The page is at least one screen tall, so the footer starts below the
      bottom of the phone. The photos + hint sit in the middle of the space
