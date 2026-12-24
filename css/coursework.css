@@ -5,30 +5,21 @@
    colours, fonts, header, footer and highlighter band. This file only
    adds what's new on the coursework page:
 
-     1. Header name as a link home
-     2. Page width
-     3. Title block
-     4. Course list (one card per course)
-     5. Mobile
+     1. Page width
+     2. Title block
+     3. Course list (one card per course)
+     4. Mobile
    ═══════════════════════════════════════════════════════════════ */
 
 
-/* ── 1. Header name ───────────────────────────────────────────
-   On this page your name is a link back to the homepage. */
-.name a {
-  color: inherit;
-  text-decoration: none;
-}
-
-
-/* ── 2. Page width ────────────────────────────────── */
+/* ── 1. Page width ────────────────────────────────── */
 .coursework {
   max-width: 680px;           /* reading width; raise for wider cards */
   margin-top: 3rem;           /* gap between the top bar and the title */
 }
 
 
-/* ── 3. Title block ───────────────────────────────────────────── */
+/* ── 2. Title block ───────────────────────────────────────────── */
 
 /* Small "ACCOUNTING + BUSINESS ANALYTICS" label under the title. */
 .page-kicker {
@@ -59,7 +50,7 @@
 .page-title {
   font-family: "Pangolin", cursive;
   font-weight: 400;
-  font-size: 56px;            /* mobile size is in section 5 */
+  font-size: 56px;            /* mobile size is in section 4 */
   line-height: 1.1;
 }
 
@@ -72,7 +63,7 @@
 }
 
 
-/* ── 3b. Filters ──────────────────────────────────────────────
+/* ── 2b. Filters ──────────────────────────────────────────────
    The rounded buttons above the course list (wired up in
    js/coursework.js). Same typewriter font as the course codes. */
 .filters {
@@ -126,7 +117,7 @@
 }
 
 
-/* ── 4. Course list ───────────────────────────────────────────
+/* ── 3. Course list ───────────────────────────────────────────
    Each course is one card: code + term on top, then the course name
    on the left with the grade on the right. */
 .course-list {
@@ -135,18 +126,6 @@
   gap: 1rem;                  /* space between course cards */
   margin-top: 2.5rem;
 }
-
-/* Optional group heading, e.g. "Core" or "Electives". */
-.course-group {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 2.5rem;
-}
-.course-group + .course-list { margin-top: 1rem; }
 
 .course {
   border: 1.5px solid var(--ink);
@@ -210,7 +189,7 @@
 }
 
 
-/* ── 4b. Computers: two course cards per row ─────────────────────
+/* ── 3b. Computers: two course cards per row ─────────────────────
    Uses the full page width (instead of the narrow reading width)
    and puts the cards in 2 columns. Change 2 to 3 for three per row. */
 @media (min-width: 900px) {
@@ -219,7 +198,7 @@
 }
 
 
-/* ── 5. Mobile (screens 640px wide or less) ───────────────────── */
+/* ── 4. Mobile (screens 640px wide or less) ───────────────────── */
 @media (max-width: 640px) {
   /* This page has no big name, so on phones keep the small name visible
      and the nav links in one row beside it (the homepage stacks them). */

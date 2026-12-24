@@ -107,13 +107,6 @@
   .about-body { grid-template-columns: 1fr; gap: 2rem; }
 }
 
-/* The P.S. line: handwritten font, like a note at the end of a letter. */
-.about-ps {
-  font-family: "Patrick Hand", cursive;
-  font-size: 22px;
-  color: var(--muted);
-}
-
 /* Links inside the paragraphs. */
 .about-body a {
   color: var(--ink);
@@ -170,7 +163,6 @@
   .quote p { font-size: 32px; }
   .quote-by { font-size: 18px; }
   .about-body { margin-top: 2rem; font-size: 16px; }
-  .about-ps { font-size: 19px; }
   .bits { margin-top: 3.5rem; }
   .bits-title { font-size: 32px; }
 }

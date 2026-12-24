@@ -41,7 +41,6 @@
                              Contact dropdown, selected icon. Change it here only. */
   --ink: #1a1a1a;         /* main text colour (near-black) */
   --muted: #777;          /* grey for secondary text (subtitle, labels) */
-  --line: #e6e6e6;        /* light grey for divider lines */
   --accent: #7a0019;      /* UMN maroon: hover colours, selected icon */
   --underline: #B76E79;   /* colour of EVERY underline: highlighter band, nav + footer
                              hover lines, quote line on the trait pages. Change it here only. */
@@ -256,16 +255,6 @@ img { display: block; max-width: 100%; }
   font-style: italic;
 }
 
-/* The "try tapping anything underlined" hint under the intro.
-   NOT USED RIGHT NOW: it's commented out in index.html (the icons wiggle
-   instead). These rules only matter if you bring it back. */
-.hint {
-  font-family: "Patrick Hand", cursive;
-  font-size: 18px;
-  color: var(--muted);
-  margin-bottom: 2.5rem;
-}
-
 
 /* ── 5. The five things ────────────────────────────────────────
    The row of five round icons. Every 2nd one is pushed down to make
@@ -289,19 +278,14 @@ img { display: block; max-width: 100%; }
    - the delays below = when each icon starts (they go left to right)
    - to turn it off, delete the "animation:" line
    Visitors with "reduce motion" switched on don't see it (section 9). */
-.icon-ph,
 .icon img {
   display: inline-block;           /* needed so the emoji can rotate */
   animation: wiggle 0.6s ease-in-out both;
   animation-delay: 1s;
 }
-.five li:nth-child(2) .icon-ph,
 .five li:nth-child(2) .icon img { animation-delay: 1.12s; }
-.five li:nth-child(3) .icon-ph,
 .five li:nth-child(3) .icon img { animation-delay: 1.24s; }
-.five li:nth-child(4) .icon-ph,
 .five li:nth-child(4) .icon img { animation-delay: 1.36s; }
-.five li:nth-child(5) .icon-ph,
 .five li:nth-child(5) .icon img { animation-delay: 1.48s; }
 
 @keyframes wiggle {
@@ -338,10 +322,7 @@ img { display: block; max-width: 100%; }
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Placeholder emoji size (☕ 📷 🎧 🍦 🏸). */
-.icon-ph { font-size: 34px; line-height: 1; }
-
-/* Used once you swap the emojis for real <img> icons.
+/* The icon pictures.
    85% = how much of the circle the image fills. */
 .icon img {
   width: 85%;
@@ -624,9 +605,7 @@ img { display: block; max-width: 100%; }
     margin-bottom: 18px;
     text-wrap: balance;                          /* evens out the two headline lines */
   }
-  .hint { font-size: 20px; margin-bottom: 3rem; }
   .icon { width: 100px; height: 100px; }         /* icon circle */
-  .icon-ph { font-size: 46px; }                  /* the emoji inside */
   .five { padding-bottom: 70px; }                /* keep equal to the translateY below */
   .five li:nth-child(even) { transform: translateY(70px); }
 
@@ -730,13 +709,11 @@ img { display: block; max-width: 100%; }
 
   .intro { font-size: 16px; margin: 2.5rem 0 0.75rem; }
   .intro .lead { font-size: 33px; margin-bottom: 8px; }
-  .hint { font-size: 16px; margin-bottom: 2rem; }
 
   /* Smaller zig-zag and smaller icons on phones. */
   .five li:nth-child(even) { transform: translateY(40px); }
   .five { padding-bottom: 40px; margin-top: 2rem; }
   .icon { width: 58px; height: 58px; }
-  .icon-ph { font-size: 24px; }
 
   /* Taller collage on phones: 3 columns × 4 rows.
        a a b
@@ -929,7 +906,7 @@ img { display: block; max-width: 100%; }
    Turns off animations for visitors who've asked their device for less
    motion (an accessibility setting). Keep this. */
 @media (prefers-reduced-motion: reduce) {
-  .page, .icon-ph, .icon img { animation: none; }
+  .page, .icon img { animation: none; }
   .contact-toggle::after, .caret { transition: none; }
   .stage, .icon, .tile img, .name-toggle, .trait-word u, .study a u { transition: none; }
 }
