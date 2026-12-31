@@ -33,6 +33,10 @@
   <!-- Text shown on the browser tab. -->
   <title>Rongpeng Zhou</title>
 
+  <!-- The short message shown under your name in Google search results.
+       Edit the text inside content="…" and keep it under about 155 characters. -->
+  <meta name="description" content="Ares Rongpeng Zhou is currently a sophomore at the University of Minnesota studying Accounting and Business Analytics.">
+
   <!-- Google Fonts: Pangolin (your name, titles), Patrick Hand (icon labels)
        and ZCOOL KuaiLe (your Chinese name, since Pangolin has no Chinese characters).
        To try a different font: pick one at fonts.google.com, replace the
@@ -42,7 +46,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pangolin&family=Patrick+Hand&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 
   <!-- All the styling for this page. -->
-  <link rel="stylesheet" href="css/home.css?v=9">
+  <link rel="stylesheet" href="css/home.css?v=13">
 </head>
 <body>
 
@@ -68,7 +72,13 @@
         <!-- Nav links.
              To add a page: copy one <a> line, change href (the file) and the text.
              Remember to update the "Pages" list in the footer too. -->
-        <nav class="nav" aria-label="Main">
+        <!-- Phone menu button (three lines). Only shows on phones, on this page;
+             tapping it opens the nav below as a dropdown. Styles are in
+             section 7c of home.css, the open/close is in js/nav.js. -->
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="main-nav" aria-label="Main">
           <a href="about.html">About</a>
           <a href="work.html">Work</a>
           <a href="play.html">Play</a>
@@ -90,7 +100,7 @@
         <h1 class="name">
           <button class="name-toggle" id="name-toggle" type="button"
                   data-en="Rongpeng Zhou"
-                  data-zh="周荣彭"
+                  data-zh="周荣澎"
                   title="Click me!"><u id="name-text">Rongpeng Zhou</u></button>
         </h1>
         <!-- Subtitle under your name: edit the text freely.
@@ -246,7 +256,7 @@
     <div class="footer-bottom">
       <!-- Edit this message to whatever you like.
            (&amp; is how you write "&" in HTML.) -->
-      <p class="footer-note">Built with unhealthy amounts of coffee &amp; love</p>
+      <p class="footer-note">With questionable amounts of coffee and love</p>
       <!-- The year updates itself automatically (see the end of home.js);
            2026 is only a fallback. -->
       <p class="footer-note">© <span id="year">2026</span> Rongpeng Zhou</p>
@@ -256,6 +266,6 @@
   <!-- Loads the click behaviour. Keep this at the end of <body> so the page
        content exists before the script runs. -->
   <script src="js/home.js?v=2"></script>
-  <script src="js/nav.js?v=2"></script>
+  <script src="js/nav.js?v=3"></script>
 </body>
 </html>

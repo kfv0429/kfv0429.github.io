@@ -2,8 +2,9 @@
    coursework.js — filters + sorting on the coursework page
 
    What it does:
-     • Subject buttons (All / Accounting / Business Analytics) hide the
-       course cards that don't match.
+     • Subject buttons (Accounting / Business Analytics) hide the course
+       cards that don't match. Clicking the selected one again turns the
+       filter off and shows every course (all courses show by default).
      • The "Newest first / Oldest first" button re-orders the cards by
        the term written on each card (e.g. "Fall, 2025").
      • Opening accounting.html#business-analytics (or #accounting) starts
@@ -18,7 +19,7 @@ const empty = document.getElementById("course-empty");
 const chips = document.querySelectorAll(".chip");
 const sortBtn = document.getElementById("sort-toggle");
 
-// What's currently selected.
+// What's currently selected. subject "all" = no filter (every course shows).
 const state = { subject: "all", order: "newest" };
 
 // Start with a subject selected if the link had #accounting or #business-analytics.
@@ -62,13 +63,15 @@ function render() {
     chip.setAttribute("aria-pressed", on ? "true" : "false");
   });
   // The button shows the CURRENT order (click it to flip).
-  sortBtn.textContent = state.order === "newest" ? "Sort: Newest first" : "Sort: Oldest first";
+  sortBtn.textContent = state.order === "newest" ? "Sort: Newest" : "Sort: Oldest";
   sortBtn.title = state.order === "newest" ? "Click to show oldest first" : "Click to show newest first";
 }
 
 chips.forEach((chip) => {
   chip.addEventListener("click", () => {
-    state[chip.dataset.filter] = chip.dataset.value;
+    const key = chip.dataset.filter;
+    // Clicking the already-selected subject turns the filter off again.
+    state[key] = state[key] === chip.dataset.value ? "all" : chip.dataset.value;
     render();
   });
 });

@@ -1,0 +1,6 @@
+{
+  // Wrap long lines to fit the editor window, so you never scroll sideways.
+  // This only changes how VS Code displays files. The files themselves aren't changed.
+  "editor.wordWrap": "on",
+  "editor.wrappingIndent": "indent"
+}

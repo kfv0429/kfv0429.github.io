@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pangolin&family=Patrick+Hand&display=swap" rel="stylesheet">
   <!-- home.css first (shared styles), then coursework.css (this page's layout). Keep this order. -->
-  <link rel="stylesheet" href="css/home.css?v=9">
-  <link rel="stylesheet" href="css/coursework.css?v=2">
+  <link rel="stylesheet" href="css/home.css?v=13">
+  <link rel="stylesheet" href="css/coursework.css?v=11">
 </head>
 <body>
 
@@ -81,11 +81,10 @@
            with "Business Analytics" already selected (#accounting works too). -->
       <div class="filters" aria-label="Filter courses">
         <div class="filter-group" role="group" aria-label="Subject">
-          <button class="chip" type="button" data-filter="subject" data-value="all" aria-pressed="true">All</button>
           <button class="chip" type="button" data-filter="subject" data-value="accounting" aria-pressed="false">Accounting</button>
           <button class="chip" type="button" data-filter="subject" data-value="business-analytics" aria-pressed="false">Business Analytics</button>
         </div>
-        <button class="sort-toggle" type="button" id="sort-toggle" data-order="newest">Sort: Newest first</button>
+        <button class="sort-toggle" type="button" id="sort-toggle" data-order="newest">Sort: Newest</button>
       </div>
 
       <!-- ───────── 3. Courses ─────────
@@ -101,22 +100,22 @@
            Use one of: Winter, Spring, Summer, Fall, then the year.
 
            Inside each card:
-             course-code    e.g. ACCT 2050 (shown top left)
-             course-term    e.g. Fall 2025 (shown top right)
-             course-name    the course title
-             course-grade   your grade, e.g. A or A- (shown on the right).
-                            Change only the grade; keep the hidden
+             course-code    e.g. ACCT 2050  (top line, centered, before the dot)
+             course-term    e.g. Fall 2025  (top line, after the dot)
+             course-grade   your grade, e.g. A or In Progress (top line, after
+                            the term). Change only the grade; keep the hidden
                             "Grade: " part, which screen readers read aloud.
+             course-name    the course title (centered underneath)
 
            Business Analytics example (copy, paste, fill in):
              <li class="course" data-subject="business-analytics">
                <div class="course-top">
                  <span class="course-code">MSBA 0000</span>
                  <span class="course-term">Fall, 2026</span>
+                 <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
                </div>
                <div class="course-main">
                  <h2 class="course-name">Course name</h2>
-                 <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
                </div>
              </li>
            The order you list them in doesn't matter; the page sorts them. -->
@@ -126,10 +125,10 @@
           <div class="course-top">
             <span class="course-code">ACCT 2051</span>
             <span class="course-term">Winter, 2026</span>
+            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
           <div class="course-main">
             <h2 class="course-name">Intro to Financial Reporting</h2>
-            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
         </li>
 
@@ -137,10 +136,10 @@
           <div class="course-top">
             <span class="course-code">ACCT 3001</span>
             <span class="course-term">Fall, 2026</span>
+            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
           <div class="course-main">
             <h2 class="course-name">Strategic Management Accounting</h2>
-            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
         </li>
 
@@ -148,10 +147,10 @@
           <div class="course-top">
             <span class="course-code">BLAW 3062</span>
             <span class="course-term">Fall, 2026</span>
+            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
           <div class="course-main">
             <h2 class="course-name">Contract Law and Corporate Regulation</h2>
-            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
         </li>
 
@@ -159,10 +158,10 @@
           <div class="course-top">
             <span class="course-code">ACCT 5101</span>
             <span class="course-term">Summer, 2026</span>
+            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
           <div class="course-main">
             <h2 class="course-name">Intermediate Accounting I</h2>
-            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
         </li>
 
@@ -170,10 +169,10 @@
           <div class="course-top">
             <span class="course-code">BA 2551</span>
             <span class="course-term">Fall, 2025</span>
+            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
           <div class="course-main">
             <h2 class="course-name">Business Statistics in R</h2>
-            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
         </li>
 
@@ -181,10 +180,10 @@
           <div class="course-top">
             <span class="course-code">BA 3551</span>
             <span class="course-term">Fall, 2026</span>
+            <span class="course-grade"><span class="sr-only">Grade: </span>In Progress</span>
           </div>
           <div class="course-main">
             <h2 class="course-name">Business Analytics</h2>
-            <span class="course-grade"><span class="sr-only">Grade: </span>In Progress</span>
           </div>
         </li>
 
@@ -192,10 +191,10 @@
           <div class="course-top">
             <span class="course-code">BA 2051</span>
             <span class="course-term">Fall, 2025</span>
+            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
           <div class="course-main">
             <h2 class="course-name">Modeling Business Scenarios In Excel</h2>
-            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
         </li>
 
@@ -203,10 +202,10 @@
           <div class="course-top">
             <span class="course-code">IDSC 3101</span>
             <span class="course-term">Fall, 2026</span>
+            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
           <div class="course-main">
             <h2 class="course-name">Introduction to Programming</h2>
-            <span class="course-grade"><span class="sr-only">Grade: </span>A</span>
           </div>
         </li>
       </ul>
@@ -241,7 +240,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p class="footer-note">Built with unhealthy amounts of coffee &amp; love</p>
+      <p class="footer-note">With questionable amounts of coffee and love</p>
       <p class="footer-note">© <span id="year">2026</span> Rongpeng Zhou</p>
     </div>
   </footer>
@@ -249,7 +248,7 @@
   <!-- Keeps the © year current. (This page doesn't need home.js.) -->
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
   <!-- Course filters + sorting. -->
-  <script src="js/coursework.js"></script>
-  <script src="js/nav.js?v=2"></script>
+  <script src="js/coursework.js?v=3"></script>
+  <script src="js/nav.js?v=3"></script>
 </body>
 </html>
